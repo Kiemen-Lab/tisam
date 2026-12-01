@@ -1,14 +1,32 @@
 # TiSAM
 
-TiSAM combines the SAM3 image encoder with a pathology foundation encoder and a
-semantic pixel/query decoder. This project provides the architecture as a Python
-module, single-process training, validation, and tile/whole-slide inference.
-It contains no datasets or pretrained weights. Client/server applications and
-other segmentation architectures are outside this package.
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.10.16.759688-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1)
+[![CI](https://github.com/Kiemen-Lab/tisam/actions/workflows/ci.yml/badge.svg)](https://github.com/Kiemen-Lab/tisam/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![CODAvision](https://img.shields.io/badge/CODAvision-integrated-2563eb)](https://github.com/Kiemen-Lab/CODAvision)
 
-Source is available at [Kiemen-Lab/tisam](https://github.com/Kiemen-Lab/tisam).
-No package registry release or project license has been selected yet. Release
-automation is not configured.
+**Tissue Segment Anything Model (TiSAM)** fuses frozen SAM3 spatial features and histopathology foundation-model embeddings (UNI2-h, Virchow2, or UNI2-SEAL) via multiscale spatially gated fusion and a trainable query-based decoder for data-efficient whole-slide image (WSI) semantic segmentation.
+
+- **Preprint (under review at *Nature Communications*):** *TiSAM: fusing spatial and histopathology foundation models for whole-slide image segmentation* — Ding, Z.\*, Dequiedt, L.\*, Forjaz, M., et al. (2026), [bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1) (`doi:10.64898/2026.10.16.759688`). *(\*Co-first authors.)*
+- **GUI & end-to-end lab workflow:** TiSAM is integrated into [CODAvision](https://github.com/Kiemen-Lab/CODAvision) for interactive annotation, training, and slide overlay visualization.
+- **Package scope:** This repository provides the standalone `tisam` Python package—dual-encoder architecture, single-process training, validation, and tiled WSI inference.
+
+<p align="center">
+  <img src="docs/assets/architecture.png" alt="Proposed TiSAM architecture fusing SAM3 spatial and pathology foundation encoders" width="560" />
+</p>
+
+## Highlights
+
+- **Annotation efficiency:** With annotations from 5 human pancreas WSIs, TiSAM achieved **93.3% macro-F1** on the held-out pancreas test set (vs. 86.1% for DeepLabV3+; +7.2 pp).
+- **External benchmark performance:** Achieved **89.18% overall Dice** and **80.41% four-class macro-Dice** on the hidden-label BEETLE external test set (vs. 80.50% and 66.33% for DeepLabV3+), and evaluated across IGNITE, PUMA, BEETLE, and BCSS.
+- **Pan-organ multi-class segmentation:** Achieved **88.6% class-balanced accuracy** across **MegaMouse** (52 tissue classes spanning 12 mouse organs), outperforming DeepLabV3+ in F1 on 34 of 52 classes.
+- **Cross-scanner consistency:** Demonstrated stronger cross-scanner prediction consistency across eight slide scanners on matched human pancreas and mouse reproductive specimens.
+
+## Weights & Data Availability
+
+- **Code:** Hosted at [Kiemen-Lab/tisam](https://github.com/Kiemen-Lab/tisam). No package registry release or project license has been selected yet.
+- **Pretrained backbone encoders:** SAM3, UNI2-h, Virchow2, and UNI2-SEAL remain external gated models obtained from their respective providers via Hugging Face (see [Pretrained weights](#pretrained-weights)). This repository does not bundle pretrained weights or task-specific checkpoints.
+- **Datasets:** Per the bioRxiv preprint Data Availability statement, the MegaMouse and human pancreas image tiles will be released upon peer-reviewed publication.
 
 ## Install
 
@@ -500,3 +518,19 @@ GPU inference before and after exporting and reloading native weights. That
 checkpoint check is skipped when the variable is unset. Tests do not download
 weights. See [architecture and dependency boundaries](docs/architecture.md)
 for package and checkpoint contracts.
+
+## Citation
+
+If you use TiSAM in your research, please cite the bioRxiv preprint (see also [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@article{ding2026tisam,
+  title   = {TiSAM: fusing spatial and histopathology foundation models for whole-slide image segmentation},
+  author  = {Ding, Zhiyuan and Dequiedt, Lucie and Forjaz, Marta and Matos-Romero, Valentina and Shen, Yu and Benducci, Talia and Forjaz, Andr{\'e} and Fei, Xiaoke and Zhu, Yutong and Nwoga, Patricia and Dhana, William and Pascalin, Julie and Lee, Sam S. and Garza, Luis and Lee, Seung Hyun and Pearce, Edward J. and Canto, Marcia Irene and Morton, Jennifer P. and Cihakova, Daniela and Wirtz, Denis and {Data Science TeamLab} and Kiemen, Ashley L.},
+  journal = {bioRxiv},
+  year    = {2026},
+  month   = {oct},
+  doi     = {10.64898/2026.10.16.759688},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1}
+}
+```

@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+title: "TiSAM: Tissue Segment Anything Model"
+message: "If you use TiSAM in your research, please cite the bioRxiv preprint below."
+type: software
+authors:
+  - family-names: Ding
+    given-names: Zhiyuan
+    affiliation: "Department of Biomedical Engineering, Johns Hopkins University"
+  - family-names: Dequiedt
+    given-names: Lucie
+    orcid: "https://orcid.org/0009-0006-1683-2161"
+    affiliation: "Department of Chemical & Biomolecular Engineering, Johns Hopkins University"
+  - family-names: Kiemen
+    given-names: Ashley L.
+    affiliation: "Johns Hopkins University School of Medicine"
+repository-code: "https://github.com/Kiemen-Lab/tisam"
+url: "https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1"
+keywords:
+  - computational-pathology
+  - histopathology
+  - whole-slide-image
+  - foundation-models
+  - semantic-segmentation
+  - pytorch
+preferred-citation:
+  type: article
+  title: "TiSAM: fusing spatial and histopathology foundation models for whole-slide image segmentation"
+  authors:
+    - family-names: Ding
+      given-names: Zhiyuan
+    - family-names: Dequiedt
+      given-names: Lucie
+      orcid: "https://orcid.org/0009-0006-1683-2161"
+    - family-names: Forjaz
+      given-names: Marta
+    - family-names: Matos-Romero
+      given-names: Valentina
+    - family-names: Shen
+      given-names: Yu
+    - family-names: Benducci
+      given-names: Talia
+    - family-names: Forjaz
+      given-names: André
+    - family-names: Fei
+      given-names: Xiaoke
+    - family-names: Zhu
+      given-names: Yutong
+    - family-names: Nwoga
+      given-names: Patricia
+    - family-names: Dhana
+      given-names: William
+    - family-names: Pascalin
+      given-names: Julie
+    - family-names: Lee
+      given-names: Sam S.
+    - family-names: Garza
+      given-names: Luis
+    - family-names: Lee
+      given-names: Seung Hyun
+    - family-names: Pearce
+      given-names: Edward J.
+    - family-names: Canto
+      given-names: Marcia Irene
+    - family-names: Morton
+      given-names: Jennifer P.
+    - family-names: Cihakova
+      given-names: Daniela
+    - family-names: Wirtz
+      given-names: Denis
+    - name: "Data Science TeamLab"
+    - family-names: Kiemen
+      given-names: Ashley L.
+  journal: "bioRxiv"
+  year: 2026
+  month: 10
+  doi: "10.64898/2026.10.16.759688"
+  url: "https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1"
