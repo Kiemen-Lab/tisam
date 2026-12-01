@@ -25,7 +25,7 @@ dependencies = [
 train = [
   "mammoth[tensorboard,torch] @ git+https://github.com/zydtiger/mammoth.git@v0.9.0",
   "albumentations>=2,<3",
-  "opencv-python-headless<5.1",
+  "opencv-python-headless<5.2",
   "pillow",
   "tifffile>=2024.8.28,<2025.5.21; python_version < '3.11'",
   "tifffile>=2025.5.21; python_version >= '3.11'",
@@ -37,7 +37,7 @@ train = [
 inference = [
   "mammoth @ git+https://github.com/zydtiger/mammoth.git@v0.9.0",
   "albumentations>=2,<3",
-  "opencv-python-headless<5.1",
+  "opencv-python-headless<5.2",
   "pillow",
   "tifffile>=2024.8.28,<2025.5.21; python_version < '3.11'",
   "tifffile>=2025.5.21; python_version >= '3.11'",
