@@ -7,7 +7,7 @@
 
 **Tissue Segment Anything Model (TiSAM)** fuses frozen SAM3 spatial features and histopathology foundation-model embeddings (UNI2-h, Virchow2, or UNI2-SEAL) via multiscale spatially gated fusion and a trainable query-based decoder for data-efficient whole-slide image (WSI) semantic segmentation.
 
-- **Preprint (under review at *Nature Communications*):** *TiSAM: fusing spatial and histopathology foundation models for whole-slide image segmentation* — Ding, Z.\*, Dequiedt, L.\*, Forjaz, M., et al. (2026), [bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1) (`doi:10.64898/2026.10.16.759688`). *(\*Co-first authors.)*
+- **Preprint:** *TiSAM: fusing spatial and histopathology foundation models for whole-slide image segmentation* — Ding, Z.\*, Dequiedt, L.\*, Forjaz, M., et al. (2026), [bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.10.16.759688v1) (`doi:10.64898/2026.10.16.759688`). *(\*Co-first authors.)*
 - **GUI & end-to-end lab workflow:** TiSAM is integrated into [CODAvision](https://github.com/Kiemen-Lab/CODAvision) for interactive annotation, training, and slide overlay visualization.
 - **Package scope:** This repository provides the standalone `tisam` Python package—dual-encoder architecture, single-process training, validation, and tiled WSI inference.
 
